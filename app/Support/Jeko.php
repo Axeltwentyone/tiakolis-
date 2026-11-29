@@ -43,7 +43,7 @@ class Jeko
     }
 
     /** Moyens en « paiement direct » : le lien renvoyé ouvre l'appli de l'opérateur (pay.wave.com, page Orange Money). */
-    public const DIRECTS = ['wave', 'orange'];
+    public const DIRECTS = ['wave', 'orange', 'djamo'];
 
     /** Numéro ivoirien au format attendu par Jeko : +225 puis 01, 05 ou 07 et 8 chiffres. Null si autre format. */
     public static function telephone(?string $numero): ?string

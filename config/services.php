@@ -46,7 +46,7 @@ return [
         // adresse publique en https pour le retour du client (Jeko refuse http://localhost) ; vide = APP_URL
         'url_retour' => env('JEKO_URL_RETOUR'),
         // moyens proposés sur le site, dans cet ordre
-        'moyens' => array_filter(array_map('trim', explode(',', env('JEKO_MOYENS', 'orange,wave,mtn,moov')))),
+        'moyens' => array_filter(array_map('trim', explode(',', env('JEKO_MOYENS', 'orange,wave,mtn,moov,djamo')))),
     ],
 
     // Tiakolisé et fière
