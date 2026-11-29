@@ -188,7 +188,7 @@
         </div>
         <p class="flex items-center gap-3 rounded-md bg-rouge px-4 py-3 text-[15px] leading-snug font-bold text-creme">
           <span class="grid size-7 shrink-0 place-items-center rounded-full bg-creme font-display text-lg text-rouge" aria-hidden="true">!</span>
-          Paiement obligatoire pour valider ta précommande (Orange Money ou Wave).
+          Paiement obligatoire pour valider ta précommande.
         </p>
         <button type="button" data-vers="infos" class="h-14 w-full rounded-md bg-nuit text-sm font-bold tracking-[.22em] text-creme uppercase transition hover:bg-rouge">Valider la commande</button>
       </footer>
