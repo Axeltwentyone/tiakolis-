@@ -52,7 +52,7 @@
             <section class="carte">
                 <h2 class="font-display text-2xl uppercase">Stock par taille</h2>
                 <p class="mt-1 text-sm opacity-60">Pièces encore disponibles à la précommande. 0 = taille épuisée.</p>
-                <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                <div class="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-5">
                     @foreach (\App\Models\Produit::TAILLES as $t)
                         @php $actuel = $piece->stocks->firstWhere('taille', $t)?->quantite ?? 0; @endphp
                         <label class="rounded-2xl bg-nuit/5 p-3 text-center">

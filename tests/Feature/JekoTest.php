@@ -24,7 +24,7 @@ class JekoTest extends TestCase
         parent::setUp();
         config(['services.jeko' => [
             'url' => 'https://api.jeko.africa', 'api_key' => 'cle', 'api_key_id' => 'id-cle', 'store_id' => 'magasin-1',
-            'webhook_secret' => 'secret-webhook', 'moyens' => ['orange', 'wave', 'mtn', 'moov', 'djamo'],
+            'webhook_secret' => 'secret-webhook', 'moyens' => ['orange', 'wave', 'djamo', 'mtn', 'moov'],
         ]]);
         Mail::fake();
     }
@@ -51,7 +51,7 @@ class JekoTest extends TestCase
 
     public function test_le_catalogue_propose_les_moyens_jeko_seulement_si_les_cles_sont_la(): void
     {
-        $this->getJson('/api/catalogue')->assertJsonPath('paiement.jeko', ['orange', 'wave', 'mtn', 'moov', 'djamo']);
+        $this->getJson('/api/catalogue')->assertJsonPath('paiement.jeko', ['orange', 'wave', 'djamo', 'mtn', 'moov']);
         config(['services.jeko.api_key' => null]);
         $this->getJson('/api/catalogue')->assertJsonPath('paiement.jeko', []);
         $this->payer()->assertNotFound();

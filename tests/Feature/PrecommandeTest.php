@@ -140,4 +140,14 @@ class PrecommandeTest extends TestCase
         Mail::assertSent(PaiementValide::class, fn ($m) => $m->hasTo('favor@example.test'));
         Mail::assertSent(PaiementValideEquipe::class, count($equipe));
     }
+
+    public function test_la_taille_xxl_existe_et_suit_le_stock(): void
+    {
+        $this->getJson('/api/catalogue')->assertJsonPath('tailles', ['S', 'M', 'L', 'XL', 'XXL'])->assertJsonPath('pieces.0.stock.XXL', 0);
+        $article = ['articles' => [['piece' => 'melo-noir', 'taille' => 'XXL', 'quantite' => 1]]];
+        $this->postJson('/api/precommandes/verifier', $this->client() + $article)->assertStatus(409)->assertJson(['erreur' => 'Mélo Décalé · Noir est épuisé en XXL.']);
+
+        Stock::whereHas('produit', fn ($q) => $q->where('slug', 'melo-noir'))->where('taille', 'XXL')->update(['quantite' => 3]);
+        $this->postJson('/api/precommandes/verifier', $this->client() + $article)->assertOk()->assertJsonPath('total', 12500);
+    }
 }

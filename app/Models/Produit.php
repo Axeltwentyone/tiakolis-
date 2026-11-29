@@ -11,7 +11,7 @@ use Illuminate\Support\Str;
 #[Fillable(['slug', 'type', 'nom', 'couleur', 'prix', 'image_face', 'image_dos', 'actif', 'ordre'])]
 class Produit extends Model
 {
-    public const TAILLES = ['S', 'M', 'L', 'XL'];
+    public const TAILLES = ['S', 'M', 'L', 'XL', 'XXL'];
 
     protected function casts(): array
     {

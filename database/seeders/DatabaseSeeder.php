@@ -9,7 +9,7 @@ use Illuminate\Database\Seeder;
 class DatabaseSeeder extends Seeder
 {
     /** Stock de départ par taille : à ajuster ensuite dans le back office. */
-    private const STOCK_DEPART = ['S' => 20, 'M' => 40, 'L' => 40, 'XL' => 20];
+    private const STOCK_DEPART = ['S' => 20, 'M' => 40, 'L' => 40, 'XL' => 20, 'XXL' => 0];
 
     public function run(): void
     {
