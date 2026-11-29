@@ -18,11 +18,13 @@ class CatalogueController extends Controller
         $reservees = Ligne::whereHas('precommande', fn ($q) => $q->where('statut', '!=', Statut::Annulee))
             ->selectRaw('produit_id, SUM(quantite) as n')->groupBy('produit_id')->pluck('n', 'produit_id');
 
-        $pieces = Produit::where('actif', true)->orderBy('ordre')->with('stocks')->get()
+        $pieces = Produit::where('actif', true)->ordreSite()->with('stocks')->get()
             ->map(fn (Produit $p) => [
                 'id' => $p->slug,
                 'type' => $p->type,
                 'nom' => $p->nom,
+                'capsule' => $p->capsule,
+                'capsuleNom' => Produit::CAPSULES[$p->capsule] ?? $p->capsule,
                 'couleur' => $p->couleur,
                 'prix' => $p->prix,
                 'face' => Produit::urlImage($p->image_face),

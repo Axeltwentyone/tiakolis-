@@ -18,7 +18,7 @@ class TableauController extends Controller
     {
         $actives = Precommande::where('statut', '!=', Statut::Annulee);
         $reservees = Ligne::whereHas('precommande', fn ($q) => $q->where('statut', '!=', Statut::Annulee))->sum('quantite');
-        $pieces = Produit::orderBy('ordre')->with('stocks')->get();
+        $pieces = Produit::ordreSite()->with('stocks')->get();
         $restant = $pieces->where('actif', true)->sum(fn ($p) => $p->stocks->sum('quantite'));
 
         $payees = Precommande::whereIn('statut', [Statut::Payee, Statut::Livree, Statut::AVerifier]);

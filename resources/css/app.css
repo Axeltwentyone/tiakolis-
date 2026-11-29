@@ -66,6 +66,8 @@
 .rack__stage::before{content:"";position:absolute;inset:0;background:var(--color-terre);mix-blend-mode:multiply;opacity:.35;pointer-events:none}
 .rack__head{position:absolute;inset:0 0 auto 0;text-align:center;padding-top:clamp(24px,4.5vh,48px);z-index:4;pointer-events:none}
 .rack__head p{margin:0;font-style:italic;font-weight:500;text-transform:uppercase;letter-spacing:.04em;font-size:clamp(15px,1.5vw,21px)}
+#capsule-nom.is-change{animation:capsule .6s cubic-bezier(.2,.8,.2,1)} /* changement de capsule au scroll */
+@keyframes capsule{from{opacity:0;translate:0 8px}}
 .rack__head p+p{margin-top:clamp(8px,1.6vh,16px);transform:rotate(1.1deg)}
 /* pastille « fais défiler » : la pièce change au scroll */
 .rack__head .rack__scroll{display:inline-flex;align-items:center;gap:8px;margin-top:clamp(12px,2vh,20px);padding:8px 14px 8px 10px;border-radius:999px;background:var(--color-nuit);color:var(--color-creme);

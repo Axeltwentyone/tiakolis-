@@ -17,12 +17,14 @@ class PieceController extends Controller
 {
     public function index(): View
     {
-        return view('admin.pieces.index', ['pieces' => Produit::orderBy('ordre')->with('stocks')->get()]);
+        return view('admin.pieces.index', ['parCapsule' => Produit::ordreSite()->with('stocks')->get()->groupBy('capsule')]);
     }
 
-    public function create(): View
+    public function create(Request $request): View
     {
-        return view('admin.pieces.form', ['piece' => new Produit(['type' => 'T-shirt oversize', 'actif' => true, 'ordre' => Produit::max('ordre') + 1])]);
+        $capsule = array_key_exists((string) $request->query('capsule'), Produit::CAPSULES) ? $request->query('capsule') : 'warning';
+
+        return view('admin.pieces.form', ['piece' => new Produit(['type' => 'T-shirt oversize', 'capsule' => $capsule, 'actif' => true, 'ordre' => Produit::max('ordre') + 1])]);
     }
 
     public function store(Request $request): RedirectResponse
@@ -95,6 +97,7 @@ class PieceController extends Controller
             'type' => ['required', 'string', 'max:60'],
             'prix' => ['required', 'integer', 'min:0', 'max:10000000'],
             'slug' => ['required', 'alpha_dash', 'max:60', Rule::unique('produits')->ignore($produit)],
+            'capsule' => ['nullable', Rule::in(array_keys(Produit::CAPSULES))],
             'ordre' => ['nullable', 'integer', 'min:0', 'max:999'],
             'stock' => ['array'],
             'stock.*' => ['nullable', 'integer', 'min:0', 'max:100000'],
@@ -110,6 +113,7 @@ class PieceController extends Controller
         ]);
 
         $data['actif'] = $request->boolean('actif');
+        $data['capsule'] = $data['capsule'] ?? $produit?->capsule ?? 'warning';
         $data['ordre'] = (int) ($data['ordre'] ?? $produit?->ordre ?? Produit::max('ordre') + 1); // nouvelle pièce : à la fin
         unset($data['stock']);
 

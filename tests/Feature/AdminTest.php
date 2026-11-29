@@ -134,4 +134,27 @@ class AdminTest extends TestCase
         $this->post("/admin/precommandes/{$p->id}/relancer")->assertRedirect();
         $this->assertSame(2, $p->fresh()->relances);
     }
+
+    public function test_les_capsules_warning_et_tracklist(): void
+    {
+        \Illuminate\Support\Facades\Storage::fake('public');
+        $this->actingAs(User::factory()->create());
+
+        // les pièces existantes sont dans la capsule Warning ; Tracklist est vide au départ
+        $this->assertSame(Produit::count(), Produit::where('capsule', 'warning')->count());
+        $this->get('/admin/pieces')->assertOk()->assertSee('Capsule Warning')->assertSee('Capsule Tracklist est vide', false);
+        $this->get('/admin/pieces/create?capsule=tracklist')->assertOk()->assertSee('<option value="tracklist" selected', false);
+
+        $this->post('/admin/pieces', [
+            'capsule' => 'tracklist', 'nom' => 'Tracklist', 'couleur' => 'Noir', 'type' => 'T-shirt oversize', 'prix' => 15000, 'slug' => 'tracklist-noir', 'actif' => 1, 'ordre' => 0,
+            'stock' => ['S' => 5, 'M' => 5, 'L' => 5, 'XL' => 5, 'XXL' => 2],
+            'image_face' => UploadedFile::fake()->image('face.png', 800, 800), 'image_dos' => UploadedFile::fake()->image('dos.png', 800, 800),
+        ])->assertRedirect('/admin/pieces');
+
+        // sur le site : Warning d'abord, puis Tracklist (même avec une position plus petite)
+        $pieces = $this->getJson('/api/catalogue')->json('pieces');
+        $this->assertSame('warning', $pieces[0]['capsule']);
+        $this->assertSame(['tracklist-noir', 'tracklist', 'Capsule Tracklist'], [end($pieces)['id'], end($pieces)['capsule'], end($pieces)['capsuleNom']]);
+        $this->get('/admin/pieces')->assertDontSee('Capsule Tracklist est vide', false);
+    }
 }

@@ -97,7 +97,7 @@ const collection = (function(){
         count=document.getElementById("count"), detail=document.getElementById("detail"), hint=document.getElementById("hint"),
         prix=document.getElementById("prix"), stock=document.getElementById("stock"), sizes=document.getElementById("sizes"),
         ajout=document.getElementById("ajout"), live=document.getElementById("panier-live"), nb=document.getElementById("panier-nb"),
-        scrollHint=document.getElementById("scroll-hint"), scrollTexte=document.getElementById("scroll-texte"), scrollNum=document.getElementById("scroll-num");
+        scrollHint=document.getElementById("scroll-hint"), capsuleNom=document.getElementById("capsule-nom"), scrollTexte=document.getElementById("scroll-texte"), scrollNum=document.getElementById("scroll-num");
   const touch=matchMedia("(hover: none)").matches;
   const HINT=touch?"↻ Touche le t-shirt pour voir le dos":hint.textContent;
   hint.textContent=HINT;
@@ -172,6 +172,10 @@ const collection = (function(){
     const p=PIECES[i];
     count.innerHTML=`${String(i+1).padStart(2,"0")}<small> / ${String(PIECES.length).padStart(2,"0")}</small>`;
     detail.textContent=`${p.type} · ${p.nom} · ${p.couleur}`;
+    // plusieurs capsules en vente (Warning, Tracklist) : le titre affiche celle de la pièce
+    if(capsuleNom && new Set(PIECES.map(x=>x.capsule)).size>1 && capsuleNom.textContent!==p.capsuleNom){
+      capsuleNom.textContent=p.capsuleNom; capsuleNom.classList.remove("is-change"); void capsuleNom.offsetWidth; capsuleNom.classList.add("is-change");
+    }
     // repère de scroll : « pièce suivante » jusqu'à la dernière, puis rappel du retournement
     const fin=i===PIECES.length-1;
     scrollTexte.textContent= carrousel

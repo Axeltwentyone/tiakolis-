@@ -33,6 +33,13 @@
         <div class="grid content-start gap-6">
             <section class="carte grid gap-4 sm:grid-cols-2">
                 <h2 class="font-display text-2xl uppercase sm:col-span-2">La pièce</h2>
+                <label class="sm:col-span-2"><span class="etiquette">Capsule</span>
+                    <select name="capsule" required class="champ">
+                        @foreach (\App\Models\Produit::CAPSULES as $cle => $nomCapsule)
+                            <option value="{{ $cle }}" @selected(old('capsule', $piece->capsule ?? 'warning') === $cle)>{{ $nomCapsule }}</option>
+                        @endforeach
+                    </select>
+                </label>
                 <label><span class="etiquette">Nom</span><input name="nom" value="{{ old('nom', $piece->nom) }}" required maxlength="60" class="champ" data-slug-source></label>
                 <label><span class="etiquette">Couleur</span><input name="couleur" value="{{ old('couleur', $piece->couleur) }}" required maxlength="30" class="champ" data-slug-source></label>
                 <label><span class="etiquette">Type</span><input name="type" value="{{ old('type', $piece->type) }}" required maxlength="60" class="champ"></label>
