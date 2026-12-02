@@ -46,6 +46,7 @@ class PrecommandeController extends Controller
         return response()->json($chiffre + [
             'adresse' => "{$client['quartier']}, {$client['commune']} (Abidjan)",
             'telephone' => $client['telephone'],
+            'fraisEnLigne' => \App\Support\Jeko::moyens() ? \App\Support\Jeko::frais($chiffre['total']) : 0, // ajoutés si paiement Jeko
         ]);
     }
 

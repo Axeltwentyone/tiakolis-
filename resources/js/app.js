@@ -422,6 +422,11 @@ const tiroir = (function(){
     // mode manuel (liens + capture) : seul mode sans Jeko, ou choisi par le client
     for(const id of ["pc-manuel","pc-etapes","pc-texte-capture","pc-envoyer"]) document.getElementById(id).hidden=enLigne;
     document.getElementById("pc-texte-jeko").hidden=!enLigne;
+    // en ligne : le montant inclut les frais du paiement en ligne (Jeko) ; par lien + capture : le prix des pièces seul
+    const frais=enLigne?(verif?.fraisEnLigne||0):0;
+    $$("[data-montant]").forEach(e=>e.textContent=fcfa((verif?.total||0)+frais));
+    const f=document.getElementById("pc-frais"); f.hidden=!frais;
+    if(frais) f.textContent=`${fcfa(verif.total)} de pièces + ${fcfa(frais)} de frais de paiement en ligne`;
     if(signaturePrets!==verif?.signature){ prets={}; signaturePrets=verif?.signature; } // panier ou coordonnées changés : nouveaux liens
     document.getElementById("pc-jeko-boutons").innerHTML=moyens.map(m=>`<a role="button" href="${prets[m]||"#"}" ${prets[m]?'data-pret="1"':""} data-jeko="${m}" class="flex h-14 items-center justify-between gap-3 rounded-lg px-5 ${JEKO[m][2]} transition hover:brightness-105 aria-disabled:cursor-wait aria-disabled:opacity-60" style="background:${JEKO[m][1]}">
         <span class="text-[14px] font-bold tracking-[.06em] whitespace-nowrap uppercase min-[400px]:text-[15px] min-[400px]:tracking-[.12em]">Payer avec ${JEKO[m][0]}</span><span class="text-xl" aria-hidden="true">→</span></a>`).join("");

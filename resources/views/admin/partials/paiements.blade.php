@@ -8,7 +8,13 @@
         <p class="surtitre">Encaissé en ligne · Jeko</p>
         <p class="mt-3 font-display text-5xl leading-none whitespace-nowrap tabular-nums xl:text-6xl">{{ number_format($enLigne, 0, ',', ' ') }}<span class="ml-1 text-xl text-creme/60">FCFA</span></p>
         <p class="mt-2 text-sm text-ocre">{{ $nbEnLigne }} précommande{{ $nbEnLigne > 1 ? 's' : '' }} payée{{ $nbEnLigne > 1 ? 's' : '' }} et validée{{ $nbEnLigne > 1 ? 's' : '' }} automatiquement</p>
-        <p class="mt-4 text-xs opacity-60">Détail des transactions, frais et virements : dans le tableau de bord Jeko.</p>
+        <dl class="mt-5 grid gap-1.5 border-t border-creme/15 pt-4 text-sm">
+            <div class="flex justify-between gap-3"><dt class="opacity-70">Payé par les clients</dt><dd class="tabular-nums">{{ fcfa($enLigne) }}</dd></div>
+            @if ($fraisClients)<div class="flex justify-between gap-3"><dt class="opacity-70">dont frais payés par les clients</dt><dd class="tabular-nums">{{ fcfa($fraisClients) }}</dd></div>@endif
+            <div class="flex justify-between gap-3"><dt class="opacity-70">Frais retenus par Jeko{{ $fraisEstimes ? ' *' : '' }}</dt><dd class="tabular-nums text-[#ff8a80]">− {{ fcfa($fraisJeko) }}</dd></div>
+            <div class="mt-1 flex justify-between gap-3 border-t border-creme/15 pt-2 font-semibold"><dt>Net reçu sur Jeko</dt><dd class="text-lg tabular-nums text-ocre">{{ fcfa($enLigne - $fraisJeko) }}</dd></div>
+        </dl>
+        <p class="mt-3 text-xs opacity-60">@if ($fraisEstimes)* dont {{ $fraisEstimes }} paiement{{ $fraisEstimes > 1 ? 's' : '' }} d'avant le suivi des frais : estimé à {{ str_replace('.', ',', \App\Support\Jeko::TAUX) }} %. @endif Hors paiements à vérifier ; détail dans le tableau de bord Jeko.</p>
     </div>
     <div class="carte">
         <div class="flex items-baseline justify-between gap-3">

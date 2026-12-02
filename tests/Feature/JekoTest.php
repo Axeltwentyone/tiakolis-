@@ -24,7 +24,7 @@ class JekoTest extends TestCase
         parent::setUp();
         config(['services.jeko' => [
             'url' => 'https://api.jeko.africa', 'api_key' => 'cle', 'api_key_id' => 'id-cle', 'store_id' => 'magasin-1',
-            'webhook_secret' => 'secret-webhook', 'moyens' => ['orange', 'wave', 'djamo', 'mtn', 'moov'],
+            'webhook_secret' => 'secret-webhook', 'sur_le_site' => true, 'moyens' => ['orange', 'wave', 'djamo', 'mtn', 'moov'],
         ]]);
         Mail::fake();
     }
@@ -188,5 +188,36 @@ class JekoTest extends TestCase
         $abandon = Paiement::where('donnees->email', 'awa@example.test')->first();
         $this->post("/admin/paiements/{$abandon->id}/ignorer")->assertRedirect();
         $this->get('/admin')->assertDontSee('Awa Koné');
+    }
+
+    public function test_les_frais_jeko_sont_payes_par_le_client_et_enregistres(): void
+    {
+        config(['services.jeko.frais' => 1.5]);
+        // 22 500 F de pièces → 22 843 F payés → Jeko retient 343 F (1,5 % arrondi au franc supérieur) → 22 500 F reçus
+        $this->assertSame(343, \App\Support\Jeko::frais(22500));
+        foreach ([5000, 12500, 15000, 22500, 37500, 99999] as $m) {
+            $paye = $m + \App\Support\Jeko::frais($m);
+            $this->assertGreaterThanOrEqual($m, $paye - \App\Support\Jeko::fraisEstimes($paye));
+        }
+
+        Http::fake(['api.jeko.africa/*' => Http::response(['id' => 'pr-123', 'status' => 'pending', 'redirectUrl' => 'https://pay.jeko.africa/x'])]);
+        $ref = $this->payer()->json('reference'); // 2 × 12 500 = 25 000 F
+        $frais = \App\Support\Jeko::frais(25000);
+        Http::assertSent(fn (RequeteHttp $q) => $q['amountCents'] === (25000 + $frais) * 100);
+
+        $this->webhook(['id' => 'tr-9', 'status' => 'success', 'transactionType' => 'payment', 'fees' => ['amount' => 381, 'currency' => 'XOF'],
+            'transactionDetails' => ['id' => 'pr-123', 'reference' => $ref]])->assertOk();
+
+        $p = Precommande::firstWhere('reference', $ref);
+        $this->assertSame(25000, $p->total);
+        $this->assertSame($frais, $p->frais_paiement);
+        $this->assertSame(381, $p->frais_jeko);
+        $this->assertSame(25000 + $frais - 381, $p->net);
+    }
+
+    public function test_sans_frais_configures_le_client_paie_le_prix_des_pieces(): void
+    {
+        config(['services.jeko.frais' => 0]);
+        $this->assertSame(0, \App\Support\Jeko::frais(25000));
     }
 }

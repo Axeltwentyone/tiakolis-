@@ -174,7 +174,7 @@
             <span class="mt-1 size-5 shrink-0 rounded-full bg-rouge ring-4 ring-rouge/20" aria-hidden="true"></span>
             <span>
               <span class="block text-lg leading-tight">Précommande & livraison</span>
-              <span class="mt-1.5 block text-[15px] leading-snug text-nuit/70">Le paiement de votre précommande s’effectue uniquement via Orange Money ou Wave, avant la livraison. La livraison est assurée par Yango et les frais, variables selon votre commune, sont à régler directement au livreur le jour de la réception.</span>
+              <span class="mt-1.5 block text-[15px] leading-snug text-nuit/70">Le paiement de votre précommande s’effectue uniquement via Wave, avant la livraison. La livraison est assurée par Yango et les frais, variables selon votre commune, sont à régler directement au livreur le jour de la réception.</span>
             </span>
           </label>
         </div>
@@ -255,6 +255,7 @@
         <div class="mt-5 rounded-xl bg-nuit px-6 py-6 text-creme">
           <p class="text-xs font-bold tracking-[.2em] uppercase opacity-70">Montant à payer</p>
           <p data-montant class="mt-2 font-display text-[56px] leading-none tabular-nums"></p>
+          <p id="pc-frais" hidden class="mt-2 text-[13px] opacity-70"></p>
           <!-- paiement en ligne Jeko (si activé) : validé automatiquement, sans capture -->
           <div id="pc-jeko" hidden class="mt-5">
             <p class="text-[13px] font-semibold text-ocre">Paie en ligne : ta précommande est validée automatiquement.</p>
@@ -281,7 +282,7 @@
           </div>
         </div>
         <ol id="pc-etapes" class="mt-6 grid list-decimal gap-3 pl-6 text-[19px] leading-snug">
-          <li>Touche <strong>Orange Money</strong> ou <strong>Wave</strong> et paie <strong data-montant></strong>.</li>
+          <li>Touche <strong>Payer avec Wave</strong> et paie <strong data-montant></strong>.</li>
           <li>Fais une <strong>capture d'écran</strong> de la confirmation de paiement.</li>
           <li>Envoie ta capture avec le <strong>bouton vert</strong> ci-dessous : ta précommande est enregistrée à ce moment-là.</li>
         </ol>
@@ -291,7 +292,7 @@
         </div>
         <p id="pc-erreur-capture" role="alert" class="mt-4 hidden rounded-lg bg-rouge/10 px-4 py-3 text-sm font-semibold text-rouge"></p>
         <p id="pc-texte-jeko" hidden class="mt-6 text-[15px] leading-snug text-nuit/70"><strong class="text-nuit">Sans paiement, pas de précommande :</strong> elle est enregistrée dès que ton paiement est confirmé, et tu reçois un e-mail. On te répond ensuite sur WhatsApp pour caler la livraison. Le paiement couvre tes pièces : les frais de livraison Yango se règlent au livreur à la réception.</p>
-        <p id="pc-texte-capture" class="mt-6 text-[15px] leading-snug text-nuit/70"><strong class="text-nuit">Sans paiement, pas de précommande :</strong> elle n'est enregistrée qu'avec la capture de ton paiement. On vérifie le paiement, puis on te répond sur le <span data-tel></span> pour caler la livraison. Le paiement couvre tes pièces : les frais de livraison Yango se règlent au livreur à la réception.</p>
+        <p id="pc-texte-capture" class="mt-6 text-[15px] leading-snug text-nuit/70"><strong class="text-nuit">Sans paiement, pas de précommande :</strong> elle n'est enregistrée qu'avec la capture de ton paiement. On vérifie le paiement Wave, puis on te répond sur le <span data-tel></span> pour caler la livraison. Le paiement couvre tes pièces : les frais de livraison Yango se règlent au livreur à la réception.</p>
       </div>
       <footer class="grid gap-3 border-t-2 border-nuit px-5 pt-4 pb-[calc(env(safe-area-inset-bottom,0px)+14px)]">
         <label id="pc-envoyer" class="flex h-14 w-full cursor-pointer items-center justify-center rounded-md bg-[#25d366] px-3 text-center text-[13px] font-bold tracking-[.16em] whitespace-nowrap text-nuit uppercase transition hover:brightness-95 has-[:disabled]:cursor-wait has-[:disabled]:opacity-60 min-[400px]:text-sm min-[400px]:tracking-[.22em]">

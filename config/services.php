@@ -46,6 +46,10 @@ return [
         // adresse publique en https pour le retour du client (Jeko refuse http://localhost) ; vide = APP_URL
         'url_retour' => env('JEKO_URL_RETOUR'),
         // moyens proposés sur le site, dans cet ordre
+        // frais Jeko (en %) ajoutés au montant payé en ligne par le client, pour recevoir le prix plein ; 0 = la boutique les absorbe
+        'frais' => (float) env('JEKO_FRAIS', 1.5),
+        // boutons de paiement en ligne Jeko sur le site : désactivés (paiement Wave + capture). true pour les remettre
+        'sur_le_site' => (bool) env('JEKO_SUR_LE_SITE', false),
         'moyens' => array_filter(array_map('trim', explode(',', env('JEKO_MOYENS', 'orange,wave,djamo,mtn,moov')))),
     ],
 

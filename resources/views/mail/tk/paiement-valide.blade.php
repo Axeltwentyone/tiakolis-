@@ -1,17 +1,23 @@
-@extends('mail.tk.layout', ['titre' => 'Paiement confirmé', 'bandeau' => 'Paiement confirmé', 'apercu' => "On a bien reçu tes ".fcfa($p->total)." : ta commande {$p->reference} est confirmée."])
+@extends('mail.tk.layout', ['titre' => 'Paiement confirmé', 'bandeau' => 'Paiement confirmé', 'apercu' => "On a bien reçu tes ".fcfa($p->paye)." : ta commande {$p->reference} est confirmée."])
 
 @section('contenu')
     <table role="presentation" cellpadding="0" cellspacing="0"><tr>
         <td style="background:#0d0907;border-radius:999px;padding:6px 14px;font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#f2a33a;">✓ Paiement reçu</td>
     </tr></table>
     <h1 class="display grand" style="margin:14px 0 0;font-family:Anton,Impact,'Arial Narrow Bold',sans-serif;font-size:54px;line-height:.95;font-weight:400;text-transform:uppercase;color:#0d0907;">C'est validé, {{ \Illuminate\Support\Str::of($p->nom)->explode(' ')->first() }}&nbsp;!</h1>
-    <p style="margin:18px 0 0;font-size:17px;">On a bien reçu ton paiement de <strong>{{ fcfa($p->total) }}</strong>. Ta commande <strong>{{ $p->reference }}</strong> est confirmée : tes pièces sont à toi.</p>
+    <p style="margin:18px 0 0;font-size:17px;">On a bien reçu ton paiement de <strong>{{ fcfa($p->paye) }}</strong>. Ta commande <strong>{{ $p->reference }}</strong> est confirmée : tes pièces sont à toi.</p>
 
     <div style="height:26px;line-height:26px;">&nbsp;</div>
     @include('mail.tk.articles')
+    @if ($p->frais_paiement)
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+            <td style="padding:10px 0 0;font-size:15px;">Frais de paiement en ligne</td>
+            <td align="right" style="padding:10px 0 0;font-size:15px;white-space:nowrap;">{{ fcfa($p->frais_paiement) }}</td>
+        </tr></table>
+    @endif
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
         <td class="display" style="padding:10px 0 0;font-family:Anton,Impact,'Arial Narrow Bold',sans-serif;font-size:30px;text-transform:uppercase;">Payé</td>
-        <td align="right" class="display" style="padding:10px 0 0;font-family:Anton,Impact,'Arial Narrow Bold',sans-serif;font-size:30px;white-space:nowrap;">{{ fcfa($p->total) }}</td>
+        <td align="right" class="display" style="padding:10px 0 0;font-family:Anton,Impact,'Arial Narrow Bold',sans-serif;font-size:30px;white-space:nowrap;">{{ fcfa($p->paye) }}</td>
     </tr></table>
 
     {{-- la suite : livraison --}}

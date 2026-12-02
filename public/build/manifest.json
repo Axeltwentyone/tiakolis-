@@ -1,6 +1,6 @@
 {
   "resources/css/admin.css": {
-    "file": "assets/admin-URaAPzkB.css",
+    "file": "assets/admin-B5C7brMd.css",
     "name": "admin",
     "names": [
       "admin.css"
@@ -24,7 +24,7 @@
     "isEntry": true
   },
   "resources/js/app.js": {
-    "file": "assets/app-qacQyO6q.js",
+    "file": "assets/app-oDz6WZ6B.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true

@@ -29,7 +29,7 @@ class RelancePaiement extends Mailable
             'p' => $this->precommande->loadMissing('lignes.produit'),
             'wave' => config('services.precommandes.wave_numero'),
             'lienWave' => str_replace('{montant}', (string) $this->precommande->total, (string) config('services.precommandes.wave_lien')) ?: null,
-            'lienOm' => str_replace('{montant}', (string) $this->precommande->total, (string) config('services.precommandes.om_lien')) ?: null,
+            'lienOm' => null, // paiement par Wave uniquement
             'whatsapp' => $whatsapp ?: null,
         ]);
     }

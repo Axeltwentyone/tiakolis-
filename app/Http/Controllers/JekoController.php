@@ -51,6 +51,7 @@ class JekoController extends Controller
             'reference' => Jeko::nouvelleReference(),
             'moyen' => $moyen,
             'montant' => $montant,
+            'frais' => Jeko::frais($montant),
             'donnees' => $request->except(['moyen', 'website']),
         ]);
         $base = rtrim((string) (config('services.jeko.url_retour') ?: url('/')), '/');
@@ -99,7 +100,7 @@ class JekoController extends Controller
 
             return response()->json(['ok' => true]);
         }
-        Jeko::finaliser($paiement, $t['id'] ?? null);
+        Jeko::finaliser($paiement, $t['id'] ?? null, Jeko::fraisRetenus($t));
 
         return response()->json(['ok' => true]);
     }
@@ -114,7 +115,7 @@ class JekoController extends Controller
                 $demande = Jeko::statut($paiement->externe_id);
                 $statut = $demande['status'] ?? 'pending';
                 if ($statut === 'success') {
-                    Jeko::finaliser($paiement, $demande['transaction']['id'] ?? null);
+                    Jeko::finaliser($paiement, $demande['transaction']['id'] ?? null, Jeko::fraisRetenus($demande['transaction'] ?? null));
                 } elseif (in_array($statut, ['error', 'failed', 'expired', 'cancelled', 'canceled'], true)) {
                     $paiement->update(['statut' => 'echec']);
                 }

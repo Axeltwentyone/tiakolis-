@@ -12,7 +12,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\DB;
 
-#[Fillable(['reference', 'jeton', 'nom', 'telephone', 'email', 'commune', 'quartier', 'note_client', 'livraison', 'total', 'statut', 'paiement', 'capture', 'capture_le', 'relance_le', 'relances', 'note'])]
+#[Fillable(['reference', 'jeton', 'nom', 'telephone', 'email', 'commune', 'quartier', 'note_client', 'livraison', 'total', 'frais_paiement', 'frais_jeko', 'statut', 'paiement', 'capture', 'capture_le', 'relance_le', 'relances', 'note'])]
 #[Hidden(['jeton'])]
 class Precommande extends Model
 {
@@ -21,7 +21,19 @@ class Precommande extends Model
 
     protected function casts(): array
     {
-        return ['statut' => Statut::class, 'total' => 'integer', 'capture_le' => 'datetime', 'relance_le' => 'datetime', 'relances' => 'integer'];
+        return ['statut' => Statut::class, 'total' => 'integer', 'frais_paiement' => 'integer', 'frais_jeko' => 'integer', 'capture_le' => 'datetime', 'relance_le' => 'datetime', 'relances' => 'integer'];
+    }
+
+    /** Ce que le client a payé : les pièces + les frais de paiement en ligne éventuels. */
+    public function getPayeAttribute(): int
+    {
+        return $this->total + $this->frais_paiement;
+    }
+
+    /** Ce qui arrive réellement sur le compte : payé moins les frais retenus par Jeko. */
+    public function getNetAttribute(): int
+    {
+        return $this->paye - (int) $this->frais_jeko;
     }
 
     /** TEF- + 5 lettres sans ambiguïté (ni I, ni O), unique. */

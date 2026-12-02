@@ -25,7 +25,7 @@
     @if ($etat === 'paye')
         <p class="mt-10 inline-flex rounded-full bg-ocre px-3 py-1.5 text-[11px] font-bold tracking-[.16em] text-nuit uppercase">✓ Paiement reçu</p>
         <h1 class="mt-4 font-display text-[64px] leading-[.9] uppercase">Merci,<br>c'est validé.</h1>
-        <p class="mt-5 text-lg opacity-80">Ta précommande <strong class="font-display text-2xl tracking-wide text-ocre">{{ $p->reference }}</strong> ({{ fcfa($p->montant) }}, payée avec {{ $moyen }}) est confirmée. Tu reçois un e-mail de confirmation, et on te contacte sur WhatsApp pour caler la livraison Yango.</p>
+        <p class="mt-5 text-lg opacity-80">Ta précommande <strong class="font-display text-2xl tracking-wide text-ocre">{{ $p->reference }}</strong> ({{ fcfa($p->a_payer) }}, payée avec {{ $moyen }}) est confirmée. Tu reçois un e-mail de confirmation, et on te contacte sur WhatsApp pour caler la livraison Yango.</p>
         <a href="/" class="mt-8 flex h-14 items-center justify-center rounded-md bg-creme text-sm font-bold tracking-[.22em] text-nuit uppercase transition hover:bg-ocre">Retour au site</a>
         <script>try{ localStorage.removeItem("tk-panier"); }catch{}</script>
     @elseif ($etat === 'echec')
@@ -41,7 +41,7 @@
         @else
             <p class="mt-5 text-lg opacity-80">La confirmation prend plus de temps que prévu. Si tu as bien payé, ta précommande <strong class="text-ocre">{{ $p->reference }}</strong> sera validée automatiquement et tu recevras un e-mail. Un doute ? Écris-nous.</p>
             @if ($whatsapp)
-                <a href="https://wa.me/{{ $whatsapp }}?text={{ rawurlencode("Bonjour ! J'ai payé ".fcfa($p->montant)." avec {$moyen} pour ma précommande {$p->reference}, mais je n'ai pas eu de confirmation.") }}" class="mt-8 flex h-14 items-center justify-center rounded-md bg-[#25d366] text-sm font-bold tracking-[.18em] text-nuit uppercase">Nous écrire sur WhatsApp</a>
+                <a href="https://wa.me/{{ $whatsapp }}?text={{ rawurlencode("Bonjour ! J'ai payé ".fcfa($p->a_payer)." avec {$moyen} pour ma précommande {$p->reference}, mais je n'ai pas eu de confirmation.") }}" class="mt-8 flex h-14 items-center justify-center rounded-md bg-[#25d366] text-sm font-bold tracking-[.18em] text-nuit uppercase">Nous écrire sur WhatsApp</a>
             @endif
             <a href="{{ route('paiement.retour', $p->reference) }}" class="mt-3 flex h-12 items-center justify-center rounded-md border-2 border-creme/20 text-xs font-bold tracking-[.2em] uppercase">Vérifier à nouveau</a>
         @endif

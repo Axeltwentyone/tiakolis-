@@ -31,10 +31,17 @@ class TableauController extends Controller
             ->reject(fn ($t) => Precommande::where('email', mb_strtolower((string) ($t->donnees['email'] ?? '-')))->where('created_at', '>=', $t->created_at)->exists())
             ->values();
 
+        // paiements en ligne validés : ce que les clients ont payé, ce que Jeko a retenu, ce qui arrive sur le compte
+        $jeko = Precommande::where('paiement', 'like', 'jeko%')->whereIn('statut', [Statut::Payee, Statut::Livree])
+            ->get(['id', 'total', 'frais_paiement', 'frais_jeko']);
+
         return view('admin.tableau', [
             // paiements : en ligne (Jeko) et par capture, répartis par moyen
-            'enLigne' => Precommande::where('paiement', 'like', 'jeko%')->whereIn('statut', [Statut::Payee, Statut::Livree])->sum('total'),
-            'nbEnLigne' => Precommande::where('paiement', 'like', 'jeko%')->whereIn('statut', [Statut::Payee, Statut::Livree])->count(),
+            'enLigne' => $jeko->sum('paye'),                       // payé par les clients (pièces + frais)
+            'fraisClients' => $jeko->sum('frais_paiement'),
+            'fraisJeko' => $jeko->sum(fn ($p) => $p->frais_jeko ?? Jeko::fraisEstimes($p->paye)), // retenus par Jeko
+            'fraisEstimes' => $jeko->whereNull('frais_jeko')->count(),
+            'nbEnLigne' => $jeko->count(),
             'parMoyen' => (clone $payees)->selectRaw('paiement, count(*) as n, sum(total) as t')->groupBy('paiement')->get()
                 ->map(fn ($r) => ['moyen' => $r->paiement ? (Jeko::MOYENS[Str::after($r->paiement, 'jeko · ')] ?? $r->paiement) : 'Capture (lien)', 'en_ligne' => (bool) $r->paiement, 'n' => (int) $r->n, 't' => (int) $r->t])
                 ->sortByDesc('t')->values(),

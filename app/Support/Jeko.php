@@ -29,10 +29,10 @@ class Jeko
         return filled($c['api_key'] ?? null) && filled($c['api_key_id'] ?? null) && filled($c['store_id'] ?? null);
     }
 
-    /** Moyens proposés sur le site (JEKO_MOYENS), dans l'ordre. */
+    /** Moyens proposés sur le site (JEKO_MOYENS), dans l'ordre ; aucun si JEKO_SUR_LE_SITE n'est pas activé. */
     public static function moyens(): array
     {
-        return self::actif() ? array_values(array_intersect((array) config('services.jeko.moyens'), array_keys(self::MOYENS))) : [];
+        return self::actif() && config('services.jeko.sur_le_site') ? array_values(array_intersect((array) config('services.jeko.moyens'), array_keys(self::MOYENS))) : [];
     }
 
     private static function http(): PendingRequest
@@ -56,6 +56,34 @@ class Jeko
         return preg_match('/^0[157]\d{8}$/', $c) ? '+225'.$c : null;
     }
 
+    /**
+     * Frais de paiement en ligne ajoutés au prix des pièces (JEKO_FRAIS %, 1,5 par défaut). Calculés pour que, une fois
+     * les frais Jeko retirés du montant payé (arrondis au franc supérieur), la boutique reçoive exactement le prix des pièces.
+     * Ex. 22 500 F de pièces → 22 843 F payés → Jeko retient 343 F → 22 500 F reçus.
+     */
+    /** Taux réel de Jeko sur un paiement en ligne réussi (tarif Checkout). */
+    public const TAUX = 1.5;
+
+    /** Frais Jeko estimés (1,5 % arrondi au franc supérieur) quand Jeko ne les a pas renvoyés (anciennes commandes). */
+    public static function fraisEstimes(int $paye): int
+    {
+        return (int) ceil(round($paye * self::TAUX / 100, 6));
+    }
+
+    public static function frais(int $montant): int
+    {
+        $taux = (float) config('services.jeko.frais', 0) / 100;
+        if ($montant <= 0 || $taux <= 0 || $taux >= 1) {
+            return 0;
+        }
+        $paye = (int) ceil($montant / (1 - $taux));
+        while ($paye - (int) ceil(round($paye * $taux, 6)) < $montant) {
+            $paye++;
+        }
+
+        return $paye - $montant;
+    }
+
     /** Demande de paiement « redirect » : renvoie la réponse Jeko (id, status, redirectUrl…). */
     public static function creerDemande(Paiement $p, string $urlSucces, string $urlErreur): array
     {
@@ -68,7 +96,7 @@ class Jeko
 
         return self::http()->post('/partner_api/payment_requests', [
             'storeId' => config('services.jeko.store_id'),
-            'amountCents' => $p->montant * 100,     // Jeko compte en centimes : 12 500 FCFA = 1 250 000
+            'amountCents' => $p->a_payer * 100,     // pièces + frais, en centimes : 12 500 FCFA = 1 250 000
             'currency' => 'XOF',
             'reference' => $p->reference,
             'paymentDetails' => ['type' => 'redirect', 'data' => $data],
@@ -76,6 +104,14 @@ class Jeko
     }
 
     /** Statut d'une demande de paiement chez Jeko : « pending », « success », « error »… */
+    /** Frais retenus par Jeko sur une transaction ({fees: {amount, currency}}), en FCFA ; null si absent. */
+    public static function fraisRetenus(?array $transaction): ?int
+    {
+        $f = $transaction['fees']['amount'] ?? null;
+
+        return is_numeric($f) ? (int) round($f) : null;
+    }
+
     public static function statut(string $id): array
     {
         return self::http()->get('/partner_api/payment_requests/'.rawurlencode($id))->throw()->json();
@@ -104,13 +140,19 @@ class Jeko
      * Si le stock est parti entre-temps, la précommande est quand même créée (le client a payé) mais reste « à vérifier »
      * avec une note : l'équipe propose une autre taille ou rembourse.
      */
-    public static function finaliser(Paiement $paiement, ?string $transaction = null): ?Precommande
+    public static function finaliser(Paiement $paiement, ?string $transaction = null, ?int $fraisJeko = null): ?Precommande
     {
         $manques = [];
-        $precommande = DB::transaction(function () use ($paiement, $transaction, &$manques) {
+        $precommande = DB::transaction(function () use ($paiement, $transaction, $fraisJeko, &$manques) {
             $p = Paiement::lockForUpdate()->find($paiement->id);
             if ($p->statut === 'paye') {
-                return null; // déjà traité
+                // déjà traité ; on complète les frais Jeko s'ils manquaient (retour client avant le webhook)
+                if ($fraisJeko !== null && $p->frais_jeko === null) {
+                    $p->update(['frais_jeko' => $fraisJeko]);
+                    $p->precommande?->update(['frais_jeko' => $fraisJeko]);
+                }
+
+                return null;
             }
             [$client, $demande, $erreur] = Panier::valider($p->donnees);
             if ($erreur) {
@@ -123,6 +165,8 @@ class Jeko
                 'reference' => $p->reference,
                 'jeton' => hash('sha256', Str::random(40)),
                 'total' => 0,
+                'frais_paiement' => $p->frais,
+                'frais_jeko' => $fraisJeko,
                 'statut' => Statut::AVerifier,
                 'paiement' => 'jeko · '.$p->moyen,
                 'note' => 'Payé en ligne avec Jeko ('.(self::MOYENS[$p->moyen] ?? $p->moyen).')'.($transaction ? ", transaction {$transaction}" : '').'.',
@@ -131,7 +175,7 @@ class Jeko
             if ($manques) {
                 $commande->update(['note' => $commande->note."\n⚠️ Stock insuffisant au moment du paiement : ".implode(' ', $manques).' Proposer une autre taille ou rembourser.']);
             }
-            $p->update(['statut' => 'paye', 'precommande_id' => $commande->id]);
+            $p->update(['statut' => 'paye', 'precommande_id' => $commande->id, 'frais_jeko' => $fraisJeko]);
 
             return $commande;
         });

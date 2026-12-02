@@ -41,7 +41,8 @@ class PrecommandeTest extends TestCase
             ->assertJsonPath('communes.5', 'Cocody')
             ->assertJsonPath('paiement.wave', '+225 07 88 11 72 61')
             ->assertJsonPath('paiement.lien', 'https://pay.wave.com/m/M_ci_3gSXyQLySdf3/c/ci/?amount={montant}')
-            ->assertJsonPath('paiement.om', fn ($om) => str_starts_with($om, 'https://multi.app.orange-money.com/') && str_ends_with($om, 'amount={montant}'));
+            ->assertJsonPath('paiement.om', null)  // Wave uniquement
+            ->assertJsonPath('paiement.jeko', []); // pas de boutons de paiement en ligne
     }
 
     public function test_la_verification_ne_cree_rien_et_donne_le_montant(): void

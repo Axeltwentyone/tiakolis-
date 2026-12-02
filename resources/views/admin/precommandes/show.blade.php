@@ -27,6 +27,14 @@
                             <p class="text-sm opacity-70">Paiement confirmé automatiquement par Jeko, le {{ $p->created_at->locale('fr')->isoFormat('D MMMM [à] HH:mm') }}. Le détail est dans le tableau de bord Jeko.</p>
                         </div>
                     </div>
+                    @php $fraisJeko = $p->frais_jeko ?? \App\Support\Jeko::fraisEstimes($p->paye); @endphp
+                    <dl class="mt-3 grid gap-1 rounded-2xl bg-nuit/5 px-5 py-4 text-sm">
+                        <div class="flex justify-between gap-3"><dt>Pièces</dt><dd class="tabular-nums">{{ fcfa($p->total) }}</dd></div>
+                        @if ($p->frais_paiement)<div class="flex justify-between gap-3"><dt>Frais de paiement payés par le client</dt><dd class="tabular-nums">+ {{ fcfa($p->frais_paiement) }}</dd></div>@endif
+                        <div class="flex justify-between gap-3 font-semibold"><dt>Payé par le client</dt><dd class="tabular-nums">{{ fcfa($p->paye) }}</dd></div>
+                        <div class="flex justify-between gap-3"><dt>Frais retenus par Jeko{{ $p->frais_jeko === null ? ' (estimés, 1,5 %)' : '' }}</dt><dd class="tabular-nums text-rouge">− {{ fcfa($fraisJeko) }}</dd></div>
+                        <div class="mt-1 flex justify-between gap-3 border-t border-nuit/15 pt-2 font-semibold"><dt>Net reçu</dt><dd class="tabular-nums">{{ fcfa($p->paye - $fraisJeko) }}</dd></div>
+                    </dl>
                 @elseif ($p->capture)
                     <p class="mt-1 text-sm opacity-60">Capture reçue {{ $p->capture_le?->locale('fr')->isoFormat('[le] D MMMM [à] HH:mm') }}. Vérifie dans Wave ou Orange Money que tu as bien reçu {{ fcfa($p->total) }}.</p>
                     <a href="{{ route('admin.precommandes.capture', $p) }}" target="_blank" class="group mt-4 block overflow-hidden rounded-2xl bg-[#1dc4f0] p-3">
