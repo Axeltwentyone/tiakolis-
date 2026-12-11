@@ -55,6 +55,9 @@
   <p class="intro__txt"><span class="intro__w is-ocre" style="--i:0"><span>Monétisez</span></span> <span class="intro__w" style="--i:1"><span>les</span></span> <span class="intro__w" style="--i:2"><span>clips</span></span> <span class="intro__w is-red" style="--i:3"><span>afro</span></span> <span class="intro__w" style="--i:4"><span>francophones</span></span></p>
 </div>
 
+<!-- Bandeau promo (Black Friday…) : affiché par le JS tant qu'une promo est en cours -->
+<a id="promo-bandeau" hidden href="#collection" class="promo-bandeau"><strong>Black Friday</strong><span data-promo-texte></span></a>
+
 <!-- ============ 1. HERO — la fille qui porte le t-shirt ============ -->
 <header class="hero" id="top">
   <div class="hero__top">

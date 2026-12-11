@@ -44,6 +44,12 @@
                 <label><span class="etiquette">Couleur</span><input name="couleur" value="{{ old('couleur', $piece->couleur) }}" required maxlength="30" class="champ" data-slug-source></label>
                 <label><span class="etiquette">Type</span><input name="type" value="{{ old('type', $piece->type) }}" required maxlength="60" class="champ"></label>
                 <label><span class="etiquette">Prix (FCFA)</span><input name="prix" type="number" min="0" step="500" inputmode="numeric" value="{{ old('prix', $piece->prix) }}" required class="champ tabular-nums"></label>
+                <fieldset class="grid gap-3 rounded-2xl border-2 border-dashed border-rouge/40 p-4 sm:col-span-2 sm:grid-cols-2">
+                    <legend class="px-2 text-xs font-bold tracking-[.14em] text-rouge uppercase">Promo (Black Friday…)</legend>
+                    <label><span class="etiquette">Prix promo (FCFA)</span><input name="prix_promo" type="number" min="0" step="500" inputmode="numeric" value="{{ old('prix_promo', $piece->prix_promo) }}" placeholder="vide = pas de promo" class="champ tabular-nums"></label>
+                    <label><span class="etiquette">Jusqu'à (heure d'Abidjan)</span><input name="promo_fin" type="datetime-local" value="{{ old('promo_fin', $piece->promo_fin?->format('Y-m-d\TH:i')) }}" class="champ tabular-nums"></label>
+                    <p class="text-xs opacity-60 sm:col-span-2">Le prix promo s'affiche barré sur le site jusqu'à cette heure, puis le prix normal revient tout seul.@if ($piece->en_promo) <strong class="text-rouge">Promo en cours.</strong>@elseif ($piece->prix_promo) Promo terminée.@endif</p>
+                </fieldset>
                 <label>
                     <span class="etiquette">Identifiant</span>
                     <input name="slug" value="{{ old('slug', $piece->slug) }}" required maxlength="60" pattern="[A-Za-z0-9_-]+" class="champ font-mono text-sm" data-slug>

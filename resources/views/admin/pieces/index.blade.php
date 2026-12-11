@@ -46,7 +46,7 @@
                                 <h2 class="font-display text-2xl leading-none uppercase">{{ $piece->nom }}</h2>
                                 <p class="mt-1 text-xs font-semibold tracking-[.14em] uppercase opacity-60">{{ $piece->couleur }} · {{ $piece->type }}</p>
                             </div>
-                            <p class="font-display text-2xl whitespace-nowrap tabular-nums">{{ fcfa($piece->prix) }}</p>
+                            <p class="text-right font-display text-2xl whitespace-nowrap tabular-nums">@if ($piece->en_promo)<span class="block text-sm line-through opacity-50">{{ fcfa($piece->prix) }}</span><span class="text-rouge">{{ fcfa($piece->prix_promo) }}</span>@else{{ fcfa($piece->prix) }}@endif</p>
                         </div>
                         <div class="flex items-center justify-between gap-3">
                             @include('admin.partials.stock')

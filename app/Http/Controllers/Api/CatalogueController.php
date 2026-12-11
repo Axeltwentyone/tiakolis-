@@ -26,7 +26,9 @@ class CatalogueController extends Controller
                 'capsule' => $p->capsule,
                 'capsuleNom' => Produit::CAPSULES[$p->capsule] ?? $p->capsule,
                 'couleur' => $p->couleur,
-                'prix' => $p->prix,
+                'prix' => $p->prix_actuel,
+                'prixAvant' => $p->en_promo ? $p->prix : null,          // prix barré pendant une promo
+                'promoFin' => $p->en_promo ? $p->promo_fin->toIso8601String() : null,
                 'face' => Produit::urlImage($p->image_face),
                 'dos' => Produit::urlImage($p->image_dos),
                 'stock' => $p->stocks->pluck('quantite', 'taille'),

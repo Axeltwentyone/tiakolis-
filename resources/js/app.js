@@ -2,7 +2,30 @@
    Site Tiakolisé et fière
    Les pièces, prix et stocks viennent de la base (GET /api/catalogue) et se gèrent dans le back office (/admin).
    ========================================================= */
-let PIECES = [];               // [{id, type, nom, couleur, prix, face, dos, stock:{S:20,…}}]
+/** Promo en cours (Black Friday…) : prix promo jusqu'à promoFin, puis le prix normal revient (même sans recharger la page). */
+const enPromo=p=>!!(p && p.promoFin && Date.now()<Date.parse(p.promoFin));
+const prixDe=p=>p ? (p.promoFin && !enPromo(p) ? (p.prixAvant ?? p.prix) : p.prix) : 0;
+let PIECES = [];
+/** « jusqu'à samedi 16h » / « aujourd'hui jusqu'à minuit », à l'heure d'Abidjan. */
+function finPromo(t){
+  const z={timeZone:"Africa/Abidjan"}, d=new Date(t), jour=x=>x.toLocaleDateString("fr-FR",z);
+  const [h,m]=new Intl.DateTimeFormat("en-GB",{...z,hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(d).split(":").map(Number);
+  if(h===0 && m===0) return jour(new Date(t-1))===jour(new Date()) ? "aujourd'hui jusqu'à minuit" : `jusqu'à ${new Date(t-1).toLocaleDateString("fr-FR",{...z,weekday:"long"})} minuit`;
+  const heure=`${h}h${m?String(m).padStart(2,"0"):""}`;
+  return jour(d)===jour(new Date()) ? `aujourd'hui jusqu'à ${heure}` : `jusqu'à ${d.toLocaleDateString("fr-FR",{...z,weekday:"long"})} ${heure}`;
+}
+/** Bandeau en haut du site tant qu'une promo est en cours. */
+function bandeauPromo(){
+  const b=document.getElementById("promo-bandeau"); if(!b) return;
+  const promos=PIECES.filter(enPromo);
+  b.hidden=!promos.length; if(!promos.length) return;
+  const max=Math.max(...promos.map(p=>Math.round((1-p.prix/p.prixAvant)*100)));
+  const parType=[...new Map(promos.map(p=>[p.type,p])).values()].map(p=>`<span>${p.type}</span> <s class="whitespace-nowrap opacity-70">${fcfa(p.prixAvant)}</s> <b class="whitespace-nowrap">${fcfa(p.prix)}</b>`);
+  b.querySelector("[data-promo-texte]").innerHTML=[`<b class="whitespace-nowrap">−${max} %</b>`,...parType,`<span class="whitespace-nowrap">${finPromo(Math.min(...promos.map(p=>Date.parse(p.promoFin))))}</span>`].join(" · ");
+  clearTimeout(bandeauPromo.t); // à la fin de la promo : bandeau retiré et prix normaux
+  const fin=Math.min(...promos.map(p=>Date.parse(p.promoFin)))-Date.now();
+  if(fin<2**31) bandeauPromo.t=setTimeout(()=>{ bandeauPromo(); document.dispatchEvent(new Event("tk-promo-fin")); },fin+500);
+}               // [{id, type, nom, couleur, prix, face, dos, stock:{S:20,…}}]
 let TAILLES = ["S","M","L","XL"];
 let COMMUNES = [], PAIEMENT = {};  // communes d'Abidjan (livraison Yango) ; {wave, lien (Wave), om (Orange Money), jeko (moyens en ligne), whatsapp}
 const QMAX = 5;                // quantité max par ligne (idem PrecommandeController)
@@ -50,7 +73,7 @@ const catalogue = (function(){
       const res=await fetch("/api/catalogue",{headers:{Accept:"application/json"}});
       if(!res.ok) throw new Error("catalogue "+res.status);
       const json=await res.json();
-      PIECES=json.pieces; TAILLES=json.tailles; COMMUNES=json.communes; PAIEMENT=json.paiement;
+      PIECES=json.pieces; TAILLES=json.tailles; COMMUNES=json.communes; PAIEMENT=json.paiement; bandeauPromo();
       ecouteurs.forEach(f=>f());
     },
     surChange(f){ ecouteurs.push(f); },
@@ -68,7 +91,7 @@ const panier = (function(){
   return {
     get lignes(){ return lignes; },
     get nombre(){ return lignes.reduce((s,l)=>s+l.quantite,0); },
-    get total(){ return lignes.reduce((s,l)=>s+l.quantite*(piece(l.piece)?.prix||0),0); },
+    get total(){ return lignes.reduce((s,l)=>s+l.quantite*prixDe(piece(l.piece)),0); },
     /** quantité max pour une ligne : 5, et jamais plus que le stock restant */
     max(id,taille){ return Math.min(QMAX,stockDe(piece(id),taille)); },
     ajoute(id,taille){
@@ -153,6 +176,13 @@ const collection = (function(){
   }
 
   /** dir : +1 = pièce suivante (arrive par la droite), -1 = précédente (arrive par la gauche), 0 = scroll (ordinateur) */
+  // prix : barré + « −20 % » pendant une promo
+  function rendPrix(p){
+    prix.innerHTML= enPromo(p)
+      ? `<span class="rack__promo">−${Math.round((1-p.prix/p.prixAvant)*100)} %</span><s>${fcfa(p.prixAvant)}</s> ${fcfa(p.prix)}`
+      : fcfa(prixDe(p));
+  }
+  document.addEventListener("tk-promo-fin",()=>{ if(PIECES[cur]) rendPrix(PIECES[cur]); catalogue.charge().catch(()=>{}); });
   function set(i,dir=0){
     if(i===cur) return; cur=i;
     if(carrousel && dir){
@@ -183,7 +213,7 @@ const collection = (function(){
       : fin ? (touch?"Touche le t-shirt : le dos":"Survole le t-shirt : le dos") : "Défile pour la pièce suivante";
     scrollHint.classList.toggle("is-fin",fin && !carrousel);
     scrollNum.textContent=`${i+1}/${PIECES.length}`;
-    prix.textContent=fcfa(p.prix);
+    rendPrix(p);
     majStock();
   }
   function onScroll(){
@@ -257,7 +287,7 @@ const collection = (function(){
   });
 
   let construite=false;
-  catalogue.surChange(()=>{ if(!construite){ construite=true; construit(); } else majStock(); });
+  catalogue.surChange(()=>{ if(!construite){ construite=true; construit(); } else { majStock(); if(PIECES[cur]) rendPrix(PIECES[cur]); } });
   return {
     erreur(){ detail.textContent="Impossible de charger la collection. Recharge la page dans un instant."; ajout.disabled=true; },
   };
@@ -330,7 +360,7 @@ const tiroir = (function(){
               </div>
             </div>
             <div class="grid shrink-0 justify-items-end gap-2">
-              <span class="text-lg font-bold whitespace-nowrap tabular-nums">${fcfa(l.quantite*p.prix)}</span>
+              <span class="text-lg font-bold whitespace-nowrap tabular-nums">${fcfa(l.quantite*prixDe(p))}</span>
               <button type="button" data-i="${i}" data-x class="text-sm text-nuit/70 underline underline-offset-2 hover:text-nuit">Retirer</button>
             </div>
           </li>`;

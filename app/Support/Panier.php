@@ -90,7 +90,7 @@ class Panier
                 throw new RuntimeException(self::messageStock($produit, $taille, $reste));
             }
             $lignes[] = ['libelle' => "{$produit->type} {$produit->nom} {$produit->couleur}", 'taille' => $taille, 'quantite' => $quantite];
-            $total += $quantite * $produit->prix;
+            $total += $quantite * $produit->prix_actuel;
         }
 
         return ['total' => $total, 'lignes' => $lignes];
@@ -125,9 +125,9 @@ class Panier
             }
             $p->lignes()->create([
                 'produit_id' => $produit->id, 'libelle' => $produit->libelle, 'taille' => $taille,
-                'quantite' => $quantite, 'prix_unitaire' => $produit->prix,
+                'quantite' => $quantite, 'prix_unitaire' => $produit->prix_actuel,
             ]);
-            $total += $quantite * $produit->prix;
+            $total += $quantite * $produit->prix_actuel;
         }
         $p->update(['total' => $total]);
 

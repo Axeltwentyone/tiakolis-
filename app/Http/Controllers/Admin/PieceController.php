@@ -96,6 +96,8 @@ class PieceController extends Controller
             'couleur' => ['required', 'string', 'max:30'],
             'type' => ['required', 'string', 'max:60'],
             'prix' => ['required', 'integer', 'min:0', 'max:10000000'],
+            'prix_promo' => ['nullable', 'integer', 'min:0', 'lt:prix'],
+            'promo_fin' => ['nullable', 'date', 'required_with:prix_promo'],
             'slug' => ['required', 'alpha_dash', 'max:60', Rule::unique('produits')->ignore($produit)],
             'capsule' => ['nullable', Rule::in(array_keys(Produit::CAPSULES))],
             'ordre' => ['nullable', 'integer', 'min:0', 'max:999'],
@@ -113,6 +115,9 @@ class PieceController extends Controller
         ]);
 
         $data['actif'] = $request->boolean('actif');
+        if (blank($data['prix_promo'] ?? null)) { // pas de prix promo : pas de promo
+            $data['prix_promo'] = $data['promo_fin'] = null;
+        }
         $data['capsule'] = $data['capsule'] ?? $produit?->capsule ?? 'warning';
         $data['ordre'] = (int) ($data['ordre'] ?? $produit?->ordre ?? Produit::max('ordre') + 1); // nouvelle pièce : à la fin
         unset($data['stock']);

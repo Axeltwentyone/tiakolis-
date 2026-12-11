@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
-#[Fillable(['slug', 'capsule', 'type', 'nom', 'couleur', 'prix', 'image_face', 'image_dos', 'actif', 'ordre'])]
+#[Fillable(['slug', 'capsule', 'type', 'nom', 'couleur', 'prix', 'prix_promo', 'promo_fin', 'image_face', 'image_dos', 'actif', 'ordre'])]
 class Produit extends Model
 {
     public const TAILLES = ['S', 'M', 'L', 'XL', 'XXL'];
@@ -24,7 +24,19 @@ class Produit extends Model
 
     protected function casts(): array
     {
-        return ['actif' => 'boolean', 'prix' => 'integer'];
+        return ['actif' => 'boolean', 'prix' => 'integer', 'prix_promo' => 'integer', 'promo_fin' => 'datetime'];
+    }
+
+    /** Promo en cours : prix promo plus bas que le prix normal, et heure de fin pas encore passée. */
+    public function getEnPromoAttribute(): bool
+    {
+        return $this->prix_promo !== null && $this->prix_promo < $this->prix && $this->promo_fin?->isFuture();
+    }
+
+    /** Prix payé aujourd'hui : le prix promo pendant la promo, sinon le prix normal. */
+    public function getPrixActuelAttribute(): int
+    {
+        return $this->en_promo ? $this->prix_promo : $this->prix;
     }
 
     public function stocks(): HasMany

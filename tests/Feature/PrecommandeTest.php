@@ -151,4 +151,17 @@ class PrecommandeTest extends TestCase
         Stock::whereHas('produit', fn ($q) => $q->where('slug', 'melo-noir'))->where('taille', 'XXL')->update(['quantite' => 3]);
         $this->postJson('/api/precommandes/verifier', $this->client() + $article)->assertOk()->assertJsonPath('total', 12500);
     }
+
+    public function test_le_prix_promo_s_applique_jusqu_a_l_heure_de_fin(): void
+    {
+        \App\Models\Produit::where('slug', 'melo-noir')->update(['prix_promo' => 10000, 'promo_fin' => now()->addHour()]);
+        $articles = ['articles' => [['piece' => 'melo-noir', 'taille' => 'M', 'quantite' => 2]]];
+
+        $this->getJson('/api/catalogue')->assertJsonPath('pieces.0.prix', 10000)->assertJsonPath('pieces.0.prixAvant', 12500);
+        $this->postJson('/api/precommandes/verifier', $this->client() + $articles)->assertOk()->assertJsonPath('total', 20000);
+
+        $this->travel(2)->hours(); // samedi 00h passé : prix normal
+        $this->getJson('/api/catalogue')->assertJsonPath('pieces.0.prix', 12500)->assertJsonPath('pieces.0.prixAvant', null);
+        $this->postJson('/api/precommandes/verifier', $this->client() + $articles)->assertOk()->assertJsonPath('total', 25000);
+    }
 }
