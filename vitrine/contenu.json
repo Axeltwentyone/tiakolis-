@@ -1,194 +1,289 @@
 {
- "produits": [
- {
- "slug": "melo-noir",
- "capsule": "warning",
- "type": "T-shirt oversize",
- "nom": "Mélo Décalé",
- "couleur": "Noir",
- "prix": 12500,
- "image_face": "assets/noir-melo-front.webp",
- "image_dos": "assets/noir-melo-back.webp",
- "actif": true,
- "ordre": 0
- },
- {
- "slug": "melo-blanc",
- "capsule": "warning",
- "type": "T-shirt oversize",
- "nom": "Mélo Décalé",
- "couleur": "Blanc",
- "prix": 12500,
- "image_face": "assets/blanc-melo-front.webp",
- "image_dos": "assets/blanc-melo-back.webp",
- "actif": true,
- "ordre": 1
- },
- {
- "slug": "tiakolise-noir",
- "capsule": "warning",
- "type": "T-shirt oversize",
- "nom": "Tiakolisé",
- "couleur": "Noir",
- "prix": 12500,
- "image_face": "assets/noir-tiakolise-front.webp",
- "image_dos": "assets/noir-tiakolise-back.webp",
- "actif": true,
- "ordre": 2
- },
- {
- "slug": "tiakolise-blanc",
- "capsule": "warning",
- "type": "T-shirt oversize",
- "nom": "Tiakolisé",
- "couleur": "Blanc",
- "prix": 12500,
- "image_face": "assets/blanc-tiakolise-front.webp",
- "image_dos": "assets/blanc-tiakolise-back.webp",
- "actif": true,
- "ordre": 3
- }
- ],
- "medias": [
- {
- "zone": "hero",
- "ordre": 0,
- "fichier": "assets/shoot-6574.mp4",
- "poster": "assets/shoot-6574.jpg",
- "legende": "Dos · Warning"
- },
- {
- "zone": "hero",
- "ordre": 1,
- "fichier": "assets/shoot-6571.mp4",
- "poster": "assets/shoot-6571.jpg",
- "legende": "Face · Mélo Décalé"
- },
- {
- "zone": "hero",
- "ordre": 2,
- "fichier": "assets/shoot-6572.mp4",
- "poster": "assets/shoot-6572.jpg",
- "legende": "Blanc · Rouge"
- },
- {
- "zone": "hero",
- "ordre": 3,
- "fichier": "assets/shoot-6573.mp4",
- "poster": "assets/shoot-6573.jpg",
- "legende": "Abidjan"
- },
- {
- "zone": "logo",
- "ordre": 0,
- "fichier": "assets/logotiako.png",
- "poster": null,
- "legende": null
- },
- {
- "zone": "partage",
- "ordre": 0,
- "fichier": "og-image.jpg",
- "poster": null,
- "legende": null
- },
- {
- "zone": "tv_image",
- "ordre": 2,
- "fichier": "assets/tv/still-02.jpg",
- "poster": null,
- "legende": null
- },
- {
- "zone": "tv_image",
- "ordre": 4,
- "fichier": "assets/tv/still-04.jpg",
- "poster": null,
- "legende": null
- },
- {
- "zone": "tv_image",
- "ordre": 5,
- "fichier": "assets/tv/still-05.jpg",
- "poster": null,
- "legende": null
- },
- {
- "zone": "tv_image",
- "ordre": 6,
- "fichier": "assets/tv/still-06.jpg",
- "poster": null,
- "legende": null
- },
- {
- "zone": "tv_image",
- "ordre": 7,
- "fichier": "assets/tv/still-07.jpg",
- "poster": null,
- "legende": null
- },
- {
- "zone": "tv_image",
- "ordre": 8,
- "fichier": "assets/tv/still-08.jpg",
- "poster": null,
- "legende": null
- },
- {
- "zone": "tv_image",
- "ordre": 9,
- "fichier": "assets/tv/still-09.jpg",
- "poster": null,
- "legende": null
- },
- {
- "zone": "tv_image",
- "ordre": 13,
- "fichier": "assets/tv/still-13.jpg",
- "poster": null,
- "legende": null
- },
- {
- "zone": "tv_image",
- "ordre": 14,
- "fichier": "assets/tv/still-14.jpg",
- "poster": null,
- "legende": null
- },
- {
- "zone": "tv_image",
- "ordre": 15,
- "fichier": "site/fZjp5ivGFWNqdycg5qpzeRmTEi9EqMSAqtLAp84e.jpg",
- "poster": null,
- "legende": null
- },
- {
- "zone": "tv_image",
- "ordre": 16,
- "fichier": "site/ERfMvsbsGEhl7ZpGBbpwIHv5lhKv9V3K3N3h2H0m.jpg",
- "poster": null,
- "legende": null
- },
- {
- "zone": "tv_image",
- "ordre": 17,
- "fichier": "site/R6wPE5UBDTLQzu81kgQz9zvk4eQcP0ge9TUbCpoW.jpg",
- "poster": null,
- "legende": null
- },
- {
- "zone": "tv_video",
- "ordre": 0,
- "fichier": "assets/shoot-6569.mp4",
- "poster": "assets/shoot-6569.jpg",
- "legende": null
- },
- {
- "zone": "tv_video",
- "ordre": 1,
- "fichier": "assets/shoot-6570.mp4",
- "poster": "assets/shoot-6570.jpg",
- "legende": null
- }
- ]
+    "produits": [
+        {
+            "slug": "melo-noir",
+            "capsule": "warning",
+            "type": "T-shirt oversize",
+            "nom": "Mélo Décalé",
+            "couleur": "Noir",
+            "prix": 12500,
+            "image_face": "assets/noir-melo-front.webp",
+            "image_dos": "assets/noir-melo-back.webp",
+            "actif": true,
+            "ordre": 0
+        },
+        {
+            "slug": "melo-blanc",
+            "capsule": "warning",
+            "type": "T-shirt oversize",
+            "nom": "Mélo Décalé",
+            "couleur": "Blanc",
+            "prix": 12500,
+            "image_face": "assets/blanc-melo-front.webp",
+            "image_dos": "produits/YJSyLkd3M1VndkWz0xvZ7k9VoLOxGXbpMMBg093X.png",
+            "actif": true,
+            "ordre": 1
+        },
+        {
+            "slug": "tiakolise-noir",
+            "capsule": "warning",
+            "type": "T-shirt oversize",
+            "nom": "Tiakolisé",
+            "couleur": "Noir",
+            "prix": 12500,
+            "image_face": "assets/noir-tiakolise-front.webp",
+            "image_dos": "produits/x8CGgxJKSK7zQsJzyr8NAaJRh1MWFEa9sBDmHDfx.png",
+            "actif": true,
+            "ordre": 2
+        },
+        {
+            "slug": "tiakolise-blanc",
+            "capsule": "warning",
+            "type": "T-shirt oversize",
+            "nom": "Tiakolisé",
+            "couleur": "Blanc",
+            "prix": 12500,
+            "image_face": "assets/blanc-tiakolise-front.webp",
+            "image_dos": "produits/Rh0BRnWQf9GJ01D3i7HoP6HGjiE0q9ZFhTwyra1M.png",
+            "actif": true,
+            "ordre": 3
+        },
+        {
+            "slug": "tiakolise-fier-noir",
+            "capsule": "warning",
+            "type": "Top",
+            "nom": "Tiakolisé",
+            "couleur": "Noir",
+            "prix": 10000,
+            "image_face": "produits/DU9mBK99JvF3rGPYlJMCzcUYkepZc6ywQh45NlKO.png",
+            "image_dos": "produits/7iaSr7cC5zNBvniRiKjOIIzb6o7rpb7YRz5gns55.png",
+            "actif": true,
+            "ordre": 4
+        },
+        {
+            "slug": "top-white",
+            "capsule": "warning",
+            "type": "T-shirt oversize",
+            "nom": "Top",
+            "couleur": "White",
+            "prix": 10000,
+            "image_face": "produits/VLtP0ZUoD5dw3QH6ZMdmOe9FnGIu7VmuRoQWFx4M.png",
+            "image_dos": "produits/ITggeQeDQzhm9qZPZKy8wFS6W8SX4pVzfWw6CQdF.png",
+            "actif": true,
+            "ordre": 5
+        },
+        {
+            "slug": "tiakolise-fier-blanc",
+            "capsule": "tracklist",
+            "type": "T-shirt oversize",
+            "nom": "Tiakolisé",
+            "couleur": "blanc",
+            "prix": 12000,
+            "image_face": "produits/qdCCySvSLyO0MlO4TC7uQEq7h9PY50tGiylHSUWZ.png",
+            "image_dos": "produits/K6ZIsAQwUueyPpverXDwWrwgrF8uyywKswryOvDZ.png",
+            "actif": true,
+            "ordre": 6
+        },
+        {
+            "slug": "tiakolise-fier-rouge-blanc",
+            "capsule": "tracklist",
+            "type": "T-shirt oversize",
+            "nom": "Tiakolisé",
+            "couleur": "Blanc",
+            "prix": 12000,
+            "image_face": "produits/TFdwnEEbBlufPtHQbLKLMn2fI4ONQ71cyJp3SImX.png",
+            "image_dos": "produits/0AQkl3XBUA6UdjMAtKPoLZwJQeClkvq4HlDTZjNA.png",
+            "actif": true,
+            "ordre": 7
+        },
+        {
+            "slug": "tiakolise-fier-noi",
+            "capsule": "tracklist",
+            "type": "T-shirt oversize",
+            "nom": "Tiakolisé",
+            "couleur": "noir",
+            "prix": 12000,
+            "image_face": "produits/wY74ex91aCmi4qOL5omkPqaMcUlQudE1f2zbiPAN.png",
+            "image_dos": "produits/8pO5yAgqsbNeDLPebZebW8D45TywC0IJw9EnsN6o.png",
+            "actif": true,
+            "ordre": 0
+        }
+    ],
+    "medias": [
+        {
+            "zone": "logo",
+            "ordre": 0,
+            "fichier": "assets/logotiako.png",
+            "poster": null,
+            "legende": null
+        },
+        {
+            "zone": "hero",
+            "ordre": 0,
+            "fichier": "assets/shoot-6574.mp4",
+            "poster": "assets/shoot-6574.jpg",
+            "legende": "Dos · Warning"
+        },
+        {
+            "zone": "hero",
+            "ordre": 1,
+            "fichier": "assets/shoot-6571.mp4",
+            "poster": "assets/shoot-6571.jpg",
+            "legende": "Face · Mélo Décalé"
+        },
+        {
+            "zone": "hero",
+            "ordre": 2,
+            "fichier": "assets/shoot-6572.mp4",
+            "poster": "assets/shoot-6572.jpg",
+            "legende": "Blanc · Rouge"
+        },
+        {
+            "zone": "hero",
+            "ordre": 3,
+            "fichier": "assets/shoot-6573.mp4",
+            "poster": "assets/shoot-6573.jpg",
+            "legende": "Abidjan"
+        },
+        {
+            "zone": "tv_video",
+            "ordre": 0,
+            "fichier": "assets/shoot-6569.mp4",
+            "poster": "assets/shoot-6569.jpg",
+            "legende": null
+        },
+        {
+            "zone": "tv_video",
+            "ordre": 1,
+            "fichier": "assets/shoot-6570.mp4",
+            "poster": "assets/shoot-6570.jpg",
+            "legende": null
+        },
+        {
+            "zone": "partage",
+            "ordre": 0,
+            "fichier": "og-image.jpg",
+            "poster": null,
+            "legende": null
+        },
+        {
+            "zone": "tv_image",
+            "ordre": 1,
+            "fichier": "assets/tv/still-01.jpg",
+            "poster": null,
+            "legende": null
+        },
+        {
+            "zone": "tv_image",
+            "ordre": 2,
+            "fichier": "assets/tv/still-02.jpg",
+            "poster": null,
+            "legende": null
+        },
+        {
+            "zone": "tv_image",
+            "ordre": 3,
+            "fichier": "assets/tv/still-03.jpg",
+            "poster": null,
+            "legende": null
+        },
+        {
+            "zone": "tv_image",
+            "ordre": 4,
+            "fichier": "assets/tv/still-04.jpg",
+            "poster": null,
+            "legende": null
+        },
+        {
+            "zone": "tv_image",
+            "ordre": 5,
+            "fichier": "assets/tv/still-05.jpg",
+            "poster": null,
+            "legende": null
+        },
+        {
+            "zone": "tv_image",
+            "ordre": 6,
+            "fichier": "assets/tv/still-06.jpg",
+            "poster": null,
+            "legende": null
+        },
+        {
+            "zone": "tv_image",
+            "ordre": 7,
+            "fichier": "assets/tv/still-07.jpg",
+            "poster": null,
+            "legende": null
+        },
+        {
+            "zone": "tv_image",
+            "ordre": 8,
+            "fichier": "assets/tv/still-08.jpg",
+            "poster": null,
+            "legende": null
+        },
+        {
+            "zone": "tv_image",
+            "ordre": 9,
+            "fichier": "assets/tv/still-09.jpg",
+            "poster": null,
+            "legende": null
+        },
+        {
+            "zone": "tv_image",
+            "ordre": 10,
+            "fichier": "assets/tv/still-10.jpg",
+            "poster": null,
+            "legende": null
+        },
+        {
+            "zone": "tv_image",
+            "ordre": 11,
+            "fichier": "assets/tv/still-11.jpg",
+            "poster": null,
+            "legende": null
+        },
+        {
+            "zone": "tv_image",
+            "ordre": 12,
+            "fichier": "assets/tv/still-12.jpg",
+            "poster": null,
+            "legende": null
+        },
+        {
+            "zone": "tv_image",
+            "ordre": 13,
+            "fichier": "assets/tv/still-13.jpg",
+            "poster": null,
+            "legende": null
+        },
+        {
+            "zone": "tv_image",
+            "ordre": 14,
+            "fichier": "assets/tv/still-14.jpg",
+            "poster": null,
+            "legende": null
+        },
+        {
+            "zone": "tv_image",
+            "ordre": 15,
+            "fichier": "site/1NQ128EgecpKMCyAHinWsgUIPt8jTb9atN3c692R.jpg",
+            "poster": null,
+            "legende": null
+        },
+        {
+            "zone": "tv_image",
+            "ordre": 16,
+            "fichier": "site/O7s9VrbKWwrsVpS9s6yxyvio6QrWuwLTxqEPyndz.jpg",
+            "poster": null,
+            "legende": null
+        },
+        {
+            "zone": "tv_image",
+            "ordre": 17,
+            "fichier": "site/Ay4WZwskiF35ysxM7818SGNEHlP17dARi5BE2hKw.jpg",
+            "poster": null,
+            "legende": null
+        }
+    ]
 }

@@ -64,7 +64,8 @@ class GenererVitrine extends Command
         File::put(base_path('vitrine/contenu.json'), json_encode($contenu, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)."\n");
 
         foreach (['produits', 'site'] as $sous) {
-            if (is_dir($source = "{$dossier}/public/{$sous}")) {
+            $source = collect(["{$dossier}/public/{$sous}", "{$dossier}/{$sous}"])->first(fn ($d) => is_dir($d));
+            if ($source) {
                 File::copyDirectory($source, public_path("images/{$sous}"));
             }
         }
