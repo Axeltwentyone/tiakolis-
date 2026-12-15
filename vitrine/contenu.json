@@ -1,0 +1,194 @@
+{
+ "produits": [
+ {
+ "slug": "melo-noir",
+ "capsule": "warning",
+ "type": "T-shirt oversize",
+ "nom": "Mélo Décalé",
+ "couleur": "Noir",
+ "prix": 12500,
+ "image_face": "assets/noir-melo-front.webp",
+ "image_dos": "assets/noir-melo-back.webp",
+ "actif": true,
+ "ordre": 0
+ },
+ {
+ "slug": "melo-blanc",
+ "capsule": "warning",
+ "type": "T-shirt oversize",
+ "nom": "Mélo Décalé",
+ "couleur": "Blanc",
+ "prix": 12500,
+ "image_face": "assets/blanc-melo-front.webp",
+ "image_dos": "assets/blanc-melo-back.webp",
+ "actif": true,
+ "ordre": 1
+ },
+ {
+ "slug": "tiakolise-noir",
+ "capsule": "warning",
+ "type": "T-shirt oversize",
+ "nom": "Tiakolisé",
+ "couleur": "Noir",
+ "prix": 12500,
+ "image_face": "assets/noir-tiakolise-front.webp",
+ "image_dos": "assets/noir-tiakolise-back.webp",
+ "actif": true,
+ "ordre": 2
+ },
+ {
+ "slug": "tiakolise-blanc",
+ "capsule": "warning",
+ "type": "T-shirt oversize",
+ "nom": "Tiakolisé",
+ "couleur": "Blanc",
+ "prix": 12500,
+ "image_face": "assets/blanc-tiakolise-front.webp",
+ "image_dos": "assets/blanc-tiakolise-back.webp",
+ "actif": true,
+ "ordre": 3
+ }
+ ],
+ "medias": [
+ {
+ "zone": "hero",
+ "ordre": 0,
+ "fichier": "assets/shoot-6574.mp4",
+ "poster": "assets/shoot-6574.jpg",
+ "legende": "Dos · Warning"
+ },
+ {
+ "zone": "hero",
+ "ordre": 1,
+ "fichier": "assets/shoot-6571.mp4",
+ "poster": "assets/shoot-6571.jpg",
+ "legende": "Face · Mélo Décalé"
+ },
+ {
+ "zone": "hero",
+ "ordre": 2,
+ "fichier": "assets/shoot-6572.mp4",
+ "poster": "assets/shoot-6572.jpg",
+ "legende": "Blanc · Rouge"
+ },
+ {
+ "zone": "hero",
+ "ordre": 3,
+ "fichier": "assets/shoot-6573.mp4",
+ "poster": "assets/shoot-6573.jpg",
+ "legende": "Abidjan"
+ },
+ {
+ "zone": "logo",
+ "ordre": 0,
+ "fichier": "assets/logotiako.png",
+ "poster": null,
+ "legende": null
+ },
+ {
+ "zone": "partage",
+ "ordre": 0,
+ "fichier": "og-image.jpg",
+ "poster": null,
+ "legende": null
+ },
+ {
+ "zone": "tv_image",
+ "ordre": 2,
+ "fichier": "assets/tv/still-02.jpg",
+ "poster": null,
+ "legende": null
+ },
+ {
+ "zone": "tv_image",
+ "ordre": 4,
+ "fichier": "assets/tv/still-04.jpg",
+ "poster": null,
+ "legende": null
+ },
+ {
+ "zone": "tv_image",
+ "ordre": 5,
+ "fichier": "assets/tv/still-05.jpg",
+ "poster": null,
+ "legende": null
+ },
+ {
+ "zone": "tv_image",
+ "ordre": 6,
+ "fichier": "assets/tv/still-06.jpg",
+ "poster": null,
+ "legende": null
+ },
+ {
+ "zone": "tv_image",
+ "ordre": 7,
+ "fichier": "assets/tv/still-07.jpg",
+ "poster": null,
+ "legende": null
+ },
+ {
+ "zone": "tv_image",
+ "ordre": 8,
+ "fichier": "assets/tv/still-08.jpg",
+ "poster": null,
+ "legende": null
+ },
+ {
+ "zone": "tv_image",
+ "ordre": 9,
+ "fichier": "assets/tv/still-09.jpg",
+ "poster": null,
+ "legende": null
+ },
+ {
+ "zone": "tv_image",
+ "ordre": 13,
+ "fichier": "assets/tv/still-13.jpg",
+ "poster": null,
+ "legende": null
+ },
+ {
+ "zone": "tv_image",
+ "ordre": 14,
+ "fichier": "assets/tv/still-14.jpg",
+ "poster": null,
+ "legende": null
+ },
+ {
+ "zone": "tv_image",
+ "ordre": 15,
+ "fichier": "site/fZjp5ivGFWNqdycg5qpzeRmTEi9EqMSAqtLAp84e.jpg",
+ "poster": null,
+ "legende": null
+ },
+ {
+ "zone": "tv_image",
+ "ordre": 16,
+ "fichier": "site/ERfMvsbsGEhl7ZpGBbpwIHv5lhKv9V3K3N3h2H0m.jpg",
+ "poster": null,
+ "legende": null
+ },
+ {
+ "zone": "tv_image",
+ "ordre": 17,
+ "fichier": "site/R6wPE5UBDTLQzu81kgQz9zvk4eQcP0ge9TUbCpoW.jpg",
+ "poster": null,
+ "legende": null
+ },
+ {
+ "zone": "tv_video",
+ "ordre": 0,
+ "fichier": "assets/shoot-6569.mp4",
+ "poster": "assets/shoot-6569.jpg",
+ "legende": null
+ },
+ {
+ "zone": "tv_video",
+ "ordre": 1,
+ "fichier": "assets/shoot-6570.mp4",
+ "poster": "assets/shoot-6570.jpg",
+ "legende": null
+ }
+ ]
+}

@@ -33,7 +33,7 @@ class SiteTest extends TestCase
         $col->refresh();
         Storage::disk('public')->assertExists($col->fichier);
         $this->assertNull($col->poster); // une photo n'a pas d'image d'attente
-        $this->get('/')->assertSee(Storage::disk('public')->url($col->fichier), false)->assertSee('Nouvelle légende');
+        // (la vitrine en ligne ne lit plus la base : elle est générée depuis vitrine/contenu.json)
 
         // logo : une vidéo est refusée
         $logo = Media::where('zone', 'logo')->first();
@@ -50,5 +50,15 @@ class SiteTest extends TestCase
 
         // on ne supprime pas le logo
         $this->delete("/admin/site/{$logo->id}")->assertForbidden();
+    }
+
+    public function test_la_vitrine_montre_les_pieces_sans_panier_ni_commande(): void
+    {
+        $r = $this->get('/')->assertOk();
+        $contenu = json_decode(file_get_contents(base_path('vitrine/contenu.json')), true);
+        foreach (collect($contenu['produits'])->where('actif', true) as $p) {
+            $r->assertSee('"id":"'.$p['slug'].'"', false);
+        }
+        $r->assertDontSee('id="tiroir"', false)->assertDontSee('Ajouter au panier')->assertDontSee('/api/', false);
     }
 }
