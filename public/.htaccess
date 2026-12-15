@@ -1,4 +1,4 @@
-# Vitrine statique : index.html + images, sans Laravel
+# Vitrine statique (index.html) + back office /admin via index.php
 DirectoryIndex index.html index.php
 Options -MultiViews -Indexes
 
@@ -11,10 +11,15 @@ Options -MultiViews -Indexes
     RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:\d+)?$
     RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-    # Anciennes pages (back office, API, retour de paiement) : retour à l'accueil
+    # En-tête d'autorisation pour Laravel
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Tout ce qui n'est pas un fichier passe par index.php :
+    # /admin → back office (connexion obligatoire), le reste → retour à l'accueil
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteRule ^ / [L,R=302]
+    RewriteRule ^ index.php [L]
 </IfModule>
 
 # Cache : la page change à chaque mise à jour, les fichiers de build ont un nom unique
